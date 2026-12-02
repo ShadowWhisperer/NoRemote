@@ -2,7 +2,6 @@
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
-# Must run elevated (the compiled exe also asks for it through its manifest)
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
     [void][System.Windows.Forms.MessageBox]::Show('NoRemote must be run as administrator.' + "`n`n" + 'Right-click it and choose Run as administrator.','NoRemote','OK','Warning')
@@ -12,12 +11,10 @@ $ErrorActionPreference = 'Stop'
 
 # =====================================================================
 #  PROGRAM LIST - loaded from programs.txt (same folder as this script)
-#  Edit that file to add, change or remove programs.
 # =====================================================================
 $ScriptDir = $PSScriptRoot
 if (-not $ScriptDir) { $ScriptDir = Split-Path -Parent ([System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName) }
 $ProgramFile = Join-Path $ScriptDir 'programs.txt'
-# Build.ps1 puts a copy of programs.txt here. A programs.txt next to the exe/script takes priority.
 $EmbeddedList = @'
 #EMBEDDED-LIST
 '@
@@ -80,7 +77,7 @@ function Add-PublisherRule($Doc,$Col,$Name,$Publisher,$Action='Deny') {
     $c = $r.AppendChild($Doc.CreateElement('Conditions')).AppendChild($Doc.CreateElement('FilePublisherCondition'))
     $c.SetAttribute('PublisherName',$Publisher); $c.SetAttribute('ProductName','*'); $c.SetAttribute('BinaryName','*')
     $g = $c.AppendChild($Doc.CreateElement('BinaryVersionRange'))
-    $g.SetAttribute('LowSection','*'); $g.SetAttribute('HighSection','*')
+    $g.SetAttribute('LowSection','0.0.0.0'); $g.SetAttribute('HighSection','65535.65535.65535.65535')
 }
 # Publisher entries must be the full AppLocker publisher string (O=..., L=..., S=..., C=...),
 # as shown by (Get-AppLockerFileInformation -Path file.exe).Publisher.PublisherName.
@@ -196,7 +193,7 @@ function Show-Info([string]$Text,[string]$Icon='Information') {
 $script:Loading = $true
 $script:SavedChecks = @{}
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'NoRemote v1.1'; $form.StartPosition = 'CenterScreen'
+$form.Text = 'NoRemote v1.2'; $form.StartPosition = 'CenterScreen'
 $form.ClientSize = New-Object System.Drawing.Size(360,560)
 $form.FormBorderStyle = 'Sizable'; $form.MaximizeBox = $false; $form.ShowIcon = $false
 # Height resizable, width fixed
