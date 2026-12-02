@@ -96,7 +96,7 @@ processes  = getscreen.exe
 services   = 
 firewall   = 
 
-[GoTo (GoToAssist / GoToMyPC)]
+GoToAssist / GoToMyPC
 common     = no
 publishers = O=GOTO TECHNOLOGIES USA, LLC, L=BOSTON, S=MASSACHUSETTS, C=US
 files      = GoToAssist; GoToMyPC; GoToResolve; g2ax
@@ -324,6 +324,6 @@ firewall   =
 common     = no
 publishers = O=ZOHO CORPORATION PRIVATE LIMITED, L=CHENNAI, S=TAMIL NADU, C=IN
 files      = ZohoAssist; Zoho Assist; ZohoURS; QuickSupport; ZA_Access
-processes  = ZohoURS.exe; ZohoURSService.exe; QuickSupport.exe; Zoho Assist.exe
+processes  = ZohoURS.exe; ZohoURSService.exe; QuickSupport.exe; Zoho Assist.exe; ZA_Connect.exe
 services   = Zoho Assist-Unattended Support
 firewall   =
