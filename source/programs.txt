@@ -242,7 +242,7 @@ firewall   =
 
 [RemotePC]
 common     = no
-publishers = O=IDRIVE, INC., L=CALABASAS, S=CALIFORNIA, C=US
+publishers = 
 files      = RemotePC; RPCService; RPCDownloader
 processes  = RemotePCHostUI.exe; RemotePCService.exe; RPCDownloader.exe; HostService.exe
 services   = RPCService; HostService
